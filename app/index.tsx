@@ -1,5 +1,6 @@
+import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   const Event = [
@@ -11,7 +12,6 @@ export default function Index() {
   const [countdown, setCountdown] = useState("");
   const [currentTime, setCurrentTime] = useState(new Date().toLocaleString());
 
-  // Get the next upcoming event as Date object
   const getNextEventDate = () => {
     const now = new Date();
 
@@ -20,7 +20,6 @@ export default function Index() {
       const eventDate = new Date(today);
       const currentDay = today.getDay();
 
-      // Set the event's day of week
       let daysUntilEvent = event.day - currentDay;
       if (
         daysUntilEvent < 0 ||
@@ -31,7 +30,7 @@ export default function Index() {
               event.min === now.getMinutes() &&
               event.sec <= now.getSeconds())))
       ) {
-        daysUntilEvent += 7; // next week
+        daysUntilEvent += 7;
       }
 
       eventDate.setDate(today.getDate() + daysUntilEvent);
@@ -40,7 +39,6 @@ export default function Index() {
       return eventDate;
     });
 
-    // Return the closest upcoming event
     return upcomingDates.reduce((prev, curr) => (curr < prev ? curr : prev));
   };
 
@@ -69,21 +67,51 @@ export default function Index() {
   }, []);
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text style={{ fontSize: 18, marginBottom: 10 }}>Current Time:</Text>
-      <Text style={{ fontSize: 16, marginBottom: 20 }}>{currentTime}</Text>
-      <Text style={{ fontSize: 18, fontWeight: "bold" }}>
-        Countdown to next event:
-      </Text>
-      <Text style={{ fontSize: 20, color: "blue", marginTop: 10 }}>
-        {countdown}
-      </Text>
-    </View>
+    <LinearGradient colors={["#6a11cb", "#2575fc"]} style={styles.container}>
+      <View style={styles.card}>
+        <Text style={styles.label}>Current Time</Text>
+        <Text style={styles.time}>{currentTime}</Text>
+
+        <Text style={styles.label}>Countdown to Next Event</Text>
+        <Text style={styles.countdown}>{countdown}</Text>
+      </View>
+    </LinearGradient>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
+  card: {
+    backgroundColor: "rgba(255,255,255,0.15)",
+    padding: 25,
+    borderRadius: 15,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  label: {
+    fontSize: 18,
+    color: "#fff",
+    marginBottom: 5,
+    fontWeight: "600",
+  },
+  time: {
+    fontSize: 22,
+    color: "#fff",
+    marginBottom: 15,
+  },
+  countdown: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#ffd700",
+    marginTop: 5,
+  },
+});
